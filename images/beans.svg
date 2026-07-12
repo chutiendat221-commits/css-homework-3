@@ -1,0 +1,8 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coffee beans illustration">
+  <g fill="none" stroke="#8CA07C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="46" cy="52" rx="18" ry="24" transform="rotate(-20 46 52)"/>
+    <path d="M46 32 C40 44 40 60 46 72" transform="rotate(-20 46 52)"/>
+    <ellipse cx="78" cy="66" rx="18" ry="24" transform="rotate(15 78 66)"/>
+    <path d="M78 46 C72 58 72 74 78 86" transform="rotate(15 78 66)"/>
+  </g>
+</svg>

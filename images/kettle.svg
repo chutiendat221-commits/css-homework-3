@@ -1,0 +1,10 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gooseneck kettle illustration">
+  <g fill="none" stroke="#C89B5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 50 C40 34 50 24 64 24 C80 24 90 36 88 52"/>
+    <path d="M88 52 C104 52 108 60 100 66 C94 70 88 68 86 62"/>
+    <path d="M40 50 L36 96 C36 104 44 108 62 108 C80 108 88 104 88 96 L86 62"/>
+    <path d="M50 70 C58 74 66 74 76 70"/>
+    <ellipse cx="64" cy="20" rx="10" ry="4"/>
+    <path d="M54 20 L54 12 C54 8 58 6 64 6 C70 6 74 8 74 12 L74 20"/>
+  </g>
+</svg>

@@ -1,0 +1,433 @@
+/* ===========================================================
+   The Pour-Over Journal — shared stylesheet
+   =========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink:      #1B140F;   /* page background */
+  --panel:    #251A12;   /* card background */
+  --panel-2:  #2E2115;   /* lighter card */
+  --paper:    #F1E6D3;   /* primary text on dark */
+  --muted:    #B9A88F;   /* secondary text */
+  --brass:    #C89B5C;   /* primary accent */
+  --brass-dim:#8C6D3D;
+  --sage:     #8CA07C;   /* cold-brew accent */
+  --line:     rgba(241, 230, 211, 0.14);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Work Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--brass); }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0 0 0.5em; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+/* -----------------------------------------------------------
+   Accessibility: Skip to main content
+   Requirement: use position + :focus, only visible when focused
+   ----------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 1rem;
+  background: var(--brass);
+  color: var(--ink);
+  padding: 0.6rem 1.1rem;
+  border-radius: 0 0 8px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-decoration: none;
+  z-index: 100;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* -----------------------------------------------------------
+   Header / nav — flex
+   ----------------------------------------------------------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--paper);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.wordmark span { color: var(--brass); }
+
+.site-nav {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--paper);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--brass);
+  border-bottom-color: var(--brass);
+}
+
+/* -----------------------------------------------------------
+   Hero
+   ----------------------------------------------------------- */
+.hero {
+  padding: 4.5rem 2rem 3rem;
+  max-width: 880px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.08;
+  color: var(--paper);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 46ch;
+}
+
+.ratio-badge {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  color: var(--brass);
+  border: 1px solid var(--brass-dim);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+}
+
+/* -----------------------------------------------------------
+   Section shell
+   ----------------------------------------------------------- */
+section.block {
+  padding: 2.5rem 2rem;
+  max-width: 1080px;
+}
+
+section.block > h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.3rem;
+}
+
+section.block > .lede {
+  color: var(--muted);
+  margin-bottom: 2rem;
+  max-width: 60ch;
+}
+
+/* -----------------------------------------------------------
+   Equipment grid — CSS grid, box model, nth-child
+   ----------------------------------------------------------- */
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.equipment-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 1.25rem 1.1rem 1.4rem;
+  border-radius: 14px;
+  text-align: center;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.equipment-card:hover,
+.equipment-card:focus-within {
+  transform: translateY(-6px);
+  background: var(--panel-2);
+  border-color: var(--brass-dim);
+}
+
+.equipment-card img {
+  width: 100%;
+  height: 96px;
+  object-fit: contain;
+  margin: 0 auto 0.9rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  /* base box-model styling; border-radius alternates via nth-child below */
+  border-radius: 8px;
+  background: var(--ink);
+}
+
+/* Alternate border-radius on every other equipment image, mirroring the
+   flex-page nth-child example from the assignment brief. */
+.equipment-card:nth-child(odd) img {
+  border-radius: 30% 8px 30% 8px;
+}
+
+.equipment-card:nth-child(even) img {
+  border-radius: 8px 30% 8px 30%;
+}
+
+.equipment-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.equipment-card p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+/* -----------------------------------------------------------
+   Timed steps — flex rows
+   ----------------------------------------------------------- */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.steps li {
+  display: flex;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.steps time {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  color: var(--brass);
+  background: var(--panel);
+  border: 1px solid var(--brass-dim);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  min-width: 4.5rem;
+  text-align: center;
+}
+
+.steps p { margin: 0; color: var(--paper); }
+.steps strong { color: var(--paper); }
+
+/* -----------------------------------------------------------
+   Feature image (result shot) — hover does something interesting
+   ----------------------------------------------------------- */
+.feature-shot {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.feature-shot figure {
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.feature-shot img {
+  width: 100%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) , filter 0.5s ease;
+  filter: saturate(0.85);
+}
+
+.feature-shot figure:hover img {
+  transform: scale(1.08) rotate(-2deg);
+  filter: saturate(1.15);
+}
+
+.feature-shot figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* -----------------------------------------------------------
+   Tag list (tasting notes / filter types) — flex-wrap
+   ----------------------------------------------------------- */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tag-row span {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--paper);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+}
+
+/* -----------------------------------------------------------
+   Ratio table grid
+   ----------------------------------------------------------- */
+.ratio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.ratio-grid > div {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.4rem;
+}
+
+.ratio-grid strong {
+  display: block;
+  font-family: var(--font-mono);
+  color: var(--brass);
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.ratio-grid p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+/* -----------------------------------------------------------
+   Cold-brew page accent override
+   ----------------------------------------------------------- */
+.theme-sage .ratio-badge,
+.theme-sage .eyebrow,
+.theme-sage .steps time,
+.theme-sage .ratio-grid strong {
+  color: var(--sage);
+  border-color: var(--sage);
+}
+
+.theme-sage .site-nav a[aria-current="page"] {
+  color: var(--sage);
+  border-bottom-color: var(--sage);
+}
+
+/* -----------------------------------------------------------
+   Single equipment feature (french press / cold brew pages)
+   ----------------------------------------------------------- */
+.single-feature {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.single-feature .art {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.single-feature .art:hover {
+  border-color: var(--brass-dim);
+  transform: translateY(-4px);
+}
+
+.theme-sage .single-feature .art:hover {
+  border-color: var(--sage);
+}
+
+.single-feature .art img {
+  border-radius: 10px;
+}
+
+/* -----------------------------------------------------------
+   Footer
+   ----------------------------------------------------------- */
+footer {
+  padding: 2.5rem 2rem 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* -----------------------------------------------------------
+   Focus visibility (accessibility floor)
+   ----------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* -----------------------------------------------------------
+   Responsive
+   ----------------------------------------------------------- */
+@media (max-width: 800px) {
+  .equipment-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-shot { grid-template-columns: 1fr; }
+  .ratio-grid { grid-template-columns: 1fr; }
+  .single-feature { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,9 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pour-over dripper illustration">
+  <g fill="none" stroke="#C89B5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 30 L92 30 L68 88 L52 88 Z"/>
+    <path d="M40 30 L46 88 M80 30 L74 88"/>
+    <path d="M22 88 L98 88 L98 96 L22 96 Z"/>
+    <path d="M34 96 L34 106 M86 96 L86 106"/>
+    <path d="M34 106 L86 106"/>
+  </g>
+</svg>

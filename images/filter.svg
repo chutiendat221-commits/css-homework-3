@@ -1,0 +1,6 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Folded paper filter illustration">
+  <g fill="none" stroke="#C89B5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 18 L100 78 C100 92 82 100 60 100 C38 100 20 92 20 78 Z"/>
+    <path d="M60 18 L60 100 M40 42 L60 18 L80 42 M32 60 L60 34 L88 60"/>
+  </g>
+</svg>

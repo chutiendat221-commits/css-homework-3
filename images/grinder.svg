@@ -1,0 +1,9 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hand coffee grinder illustration">
+  <g fill="none" stroke="#C89B5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="34" y="44" width="52" height="56" rx="6"/>
+    <path d="M34 62 L86 62"/>
+    <circle cx="60" cy="34" r="10"/>
+    <path d="M60 24 L60 12 M60 12 L74 12"/>
+    <path d="M48 100 L44 110 M72 100 L76 110"/>
+  </g>
+</svg>

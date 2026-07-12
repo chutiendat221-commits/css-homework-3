@@ -1,0 +1,9 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cold brew jar with ice illustration">
+  <g fill="none" stroke="#8CA07C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 20 L80 20 L80 30 L86 40 L86 96 C86 104 76 108 60 108 C44 108 34 104 34 96 L34 40 L40 30 Z"/>
+    <path d="M34 60 L86 60" opacity="0.5"/>
+    <rect x="46" y="70" width="12" height="12" rx="2" opacity="0.8"/>
+    <rect x="62" y="80" width="12" height="12" rx="2" opacity="0.8"/>
+    <path d="M40 20 L80 20"/>
+  </g>
+</svg>
